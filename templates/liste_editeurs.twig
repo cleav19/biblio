@@ -1,0 +1,19 @@
+{% extends 'base.twig' %}
+
+{% block main %}
+	<h1>Liste des editeurs</h1>
+	{% for editeur in tableau_editeurs %}
+		<div class="editeur">
+        <ul>
+			<li>
+				<a href="detail_editeur.php?id={{ editeur.id }}">{{editeur.nom}}</a>
+			</li>
+        </ul>
+		</div>
+	{% endfor %}
+	<h3>Ajouter un editeur</h3>
+	<form method="post" action="liste_editeurs.php">
+		<input type="text" name="nom" placeholder="Nom" required>
+		<input type="text" name="adresse" placeholder="adresse" required>
+		<button type="submit">Ajouter</button>
+{% endblock %}

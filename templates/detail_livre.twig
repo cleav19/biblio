@@ -1,0 +1,23 @@
+{% extends 'base.twig' %}
+
+{% block main %}
+	<h1>Détail d'un livre</h1>
+	<h2>{{ livre.titre }}</h2>
+    <p><strong>Résumé : </strong>{{ livre.resume }}</p>
+    <p><strong>prix: </strong>{{ livre.prix }}</p>
+
+{% if auteurs|length > 0 %}
+	{% for auteur in auteurs %}
+		<div class="auteur">
+			<p>auteur : {{ auteur.nom }} {{ auteur.prenom }}</p>
+		</div>
+	{% endfor %}
+	{% else %}
+		<p>Auteur : Aucun auteur trouvé pour ce livre.</p>
+
+	{% endif %}
+
+	<p class="backlink">
+		<a href="liste_livres.php">Retour</a>
+	</p>
+{% endblock %}

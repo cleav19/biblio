@@ -1,0 +1,18 @@
+{% extends 'base.twig' %}
+
+{% block main %}
+	<h1>Liste des auteurs</h1>
+	{% for auteur in tableau_auteurs %}
+		<div class="auteur">
+			<a href="detail_auteur.php?id={{ auteur.id }}">
+				{{ auteur.nom }}
+				{{ auteur.prenom }}
+			</a>
+		</div>
+	{% endfor %}
+	<h3>Ajouter un auteur</h3>
+	<form method="post" action="liste_auteurs.php">
+		<input type="text" name="nom" placeholder="Nom" required>
+		<input type="text" name="prenom" placeholder="Prénom" required>
+		<button type="submit">Ajouter</button>
+{% endblock %}

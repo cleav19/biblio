@@ -1,0 +1,26 @@
+{% extends 'base.twig' %}
+
+{% block main %}
+	<h1>Détail d'un auteur</h1>
+	<h2>
+		{{ auteur.prenom }}
+		{{ auteur.nom }}
+	</h2>
+
+{% if livre|length > 0 %}
+	<p>Livres de cet auteur :</p>
+	{% for livre in livre %}
+		<div class="livre">	
+		 {{ livre.titre }}
+		</div>
+	{% endfor %}
+	{% else %}
+		<p>Livres de cet auteur : Aucun livre trouvé pour cet auteur.</p>
+
+	{% endif %}
+	<a href="delete_auteur.php?id={{ auteur.id }}">Supprimer</a>
+
+	<p class="backlink">
+		<a href="liste_auteurs.php">Retour</a>
+	</p>
+{% endblock %}
